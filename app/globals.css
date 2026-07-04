@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0f;
+  --color-foreground: #e8e8e8;
+  --color-surface: #141420;
+  --color-surface-hover: #1e1e30;
+  --color-border: #2a2a3e;
+  --color-primary: #c8aa6e;
+  --color-primary-hover: #d4b87a;
+  --color-accent: #0ac8b9;
+  --color-rank-s: #ff6b6b;
+  --color-rank-a: #ffa500;
+  --color-rank-b: #4ecdc4;
+  --color-rank-c: #95a5a6;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--color-primary);
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .bg-surface-hover {
+    background-color: var(--color-surface-hover);
+  }
+  .border-card {
+    border-color: var(--color-border);
+  }
+  .tier-s { color: var(--color-rank-s); }
+  .tier-a { color: var(--color-rank-a); }
+  .tier-b { color: var(--color-rank-b); }
+  .tier-c { color: var(--color-rank-c); }
+}
