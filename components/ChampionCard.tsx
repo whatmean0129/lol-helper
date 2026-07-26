@@ -40,7 +40,7 @@ export default function ChampionCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col items-center rounded-xl border border-card bg-surface p-4 transition-all hover:border-primary/30 hover:bg-surface-hover hover:shadow-lg hover:shadow-primary/5"
+      className="group relative flex flex-col items-center rounded-xl border border-card bg-surface/80 p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:bg-surface-hover hover:shadow-xl hover:shadow-primary/10"
     >
       {tier && (
         <span className={`absolute right-2 top-2 rounded bg-background/80 px-2 py-0.5 text-xs font-bold ${tierColors[tier] || "text-gray-400"}`}>

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Position, PickOrder } from "@/lib/types";
-import PositionSelector from "@/components/PositionSelector";
+import { PickOrder, Position } from "@/lib/types";
 import PickOrderToggle from "@/components/PickOrderToggle";
+import PositionSelector from "@/components/PositionSelector";
 import SearchBar from "@/components/SearchBar";
 
 export default function Home() {
@@ -19,54 +19,70 @@ export default function Home() {
   }, [position, pickOrder, router]);
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
-      <div className="mb-12 text-center">
-        <h1 className="mb-3 text-3xl font-bold tracking-tight">
-          英雄联盟<span className="text-gold">排位助手</span>
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-20">
+      <section className="rise-in mx-auto max-w-2xl text-center">
+        <p className="eyebrow mb-4">Rank smarter, climb faster</p>
+        <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          让每一次 BP，<span className="text-gold">都有答案</span>
         </h1>
-        <p className="text-foreground/45">
-          BP 阶段快速查克制、符文出装、组合推荐
+        <p className="mx-auto max-w-xl text-sm leading-7 text-foreground/55 sm:text-base">
+          一键查克制关系、符文出装和版本强势英雄，把选择留给判断，不留给猜测。
         </p>
-      </div>
+      </section>
 
-      <div className="space-y-8">
-        <div>
-          <label className="mb-3 block text-sm font-medium text-foreground/50">
-            你的位置
-          </label>
-          <PositionSelector selected={position} onChange={setPosition} />
+      <section
+        className="panel rise-in mx-auto mt-10 max-w-2xl rounded-3xl p-5 sm:mt-12 sm:p-8"
+        style={{ animationDelay: "100ms" }}
+      >
+        <div className="mb-8 flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">01</span>
+          <div>
+            <h2 className="font-semibold">选择你的位置</h2>
+            <p className="text-xs text-foreground/45">定位对线环境，获取更准确的推荐</p>
+          </div>
         </div>
+        <PositionSelector selected={position} onChange={setPosition} />
 
         {position && (
-          <div>
-            <label className="mb-3 block text-sm font-medium text-foreground/50">
-              选人顺序
-            </label>
+          <div className="mt-8 border-t border-card/70 pt-7">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">02</span>
+              <div>
+                <h2 className="font-semibold">确认选人顺序</h2>
+                <p className="text-xs text-foreground/45">根据先后手给出不同的决策入口</p>
+              </div>
+            </div>
             <PickOrderToggle selected={pickOrder} onChange={setPickOrder} />
           </div>
         )}
 
         {position && pickOrder === "second" && (
-          <div className="pt-4">
+          <div className="mt-8 border-t border-card/70 pt-7">
+            <p className="mb-3 text-sm font-medium text-foreground/75">输入对手英雄</p>
             <SearchBar
               position={position}
               pickOrder={pickOrder}
-              placeholder="输入对手英雄（支持中文名/外号/缩写）……"
+              placeholder="输入中文名、英文名或常用外号…"
               autoFocus
             />
           </div>
         )}
 
         {position && pickOrder === "first" && (
-          <div className="pt-4 text-center">
-            <p className="text-sm text-foreground/40">正在跳转到版本热门排行榜...</p>
+          <div className="mt-8 border-t border-card/70 pt-7 text-center">
+            <p className="text-sm text-foreground/40">正在为你打开当前版本的强势英雄榜…</p>
           </div>
         )}
-      </div>
+      </section>
 
       {!position && (
-        <div className="mt-16 text-center text-sm text-foreground/25">
-          请先选择你的位置开始
+        <div
+          className="rise-in mx-auto mt-8 grid max-w-2xl grid-cols-3 gap-3 text-center text-xs text-foreground/40"
+          style={{ animationDelay: "180ms" }}
+        >
+          <div className="rounded-xl border border-card/60 bg-surface/40 px-3 py-4">克制推荐</div>
+          <div className="rounded-xl border border-card/60 bg-surface/40 px-3 py-4">符文出装</div>
+          <div className="rounded-xl border border-card/60 bg-surface/40 px-3 py-4">版本强度</div>
         </div>
       )}
     </div>

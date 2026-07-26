@@ -404,9 +404,9 @@ export async function fetchCounterList(enemyId: string, position: Position): Pro
   try { const d = await fetchChampionDetail(enemyId, position); setCache(ck, d.counters, CACHE_TTL); return d.counters; } catch { return []; }
 }
 
-export async function fetchAllPositionCounters(enemyId: string): Promise<CounterInfo[]> {
-  const ck = `ac:${enemyId}`;
+export async function fetchAllPositionCounters(enemyId: string, position: Position): Promise<CounterInfo[]> {
+  const ck = `ac:${enemyId}:${position}`;
   const cached = getCache<CounterInfo[]>(ck);
   if (cached) return cached;
-  try { const d = await fetchChampionDetail(enemyId, "mid"); setCache(ck, d.counters, CACHE_TTL); return d.counters; } catch { return []; }
+  try { const d = await fetchChampionDetail(enemyId, position); setCache(ck, d.counters, CACHE_TTL); return d.counters; } catch { return []; }
 }

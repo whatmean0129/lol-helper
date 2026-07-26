@@ -19,7 +19,7 @@ export default async function CounterPage({ searchParams }: Props) {
   const champions = await getChampions();
   const enemyChamp = champions[enemyId];
 
-  const allCounters = enemyId ? await fetchAllPositionCounters(enemyId) : [];
+  const allCounters = enemyId ? await fetchAllPositionCounters(enemyId, position) : [];
 
   const inPos = allCounters.filter((c) => {
     const pos = positionsMap[c.championId] as Position[] | undefined;
